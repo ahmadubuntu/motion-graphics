@@ -1,54 +1,62 @@
-# Remotion video
+# Motion graphics (Remotion)
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+پروژه Remotion + TypeScript برای موشن‌گرافیک و خروجی گرفتن برای ادیتور ویدیو.
 
-Welcome to your Remotion project!
+## شروع سریع
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i
+```bash
+npm install
+npm run studio
 ```
 
-**Start Preview**
+کامپوزیشن اصلی: **`FlinkCDC`** (~۱۱۶ث، ۱۹۲۰×۱۰۸۰ @ ۳۰fps · ۸ صحنه)
 
-```console
-npm run dev
+## راهنماها
+
+| مخاطب | فایل |
+| --- | --- |
+| **ایجنت / ساخت موشن جدید** | [`AGENTS.md`](AGENTS.md) |
+| **تولید صدا / رندر / خروجی نهایی** | [`docs/PRODUCTION.md`](docs/PRODUCTION.md) |
+
+خلاصه مسیر FlinkCDC:
+
+```bash
+# صدا (متن در voiceover/flink-cdc/)
+npm run voiceover:generate    # اختیاری — نیاز به ELEVENLABS_API_KEY
+# یا MP3ها را دستی در public/voiceover/flink-cdc/ بگذارید
+
+npm run voiceover:track       # ترک narration زمان‌بندی‌شده
+npm run render:silent         # ویدیو بدون صدا
+npm run render:final          # ویدیو نهایی = تصویر + روایت
 ```
 
-**Render video**
+| خروجی | مسیر |
+| --- | --- |
+| متن روایت | `voiceover/flink-cdc/script.json` |
+| قطعات TTS | `public/voiceover/flink-cdc/*.mp3` |
+| ویدیو بی‌صدا | `out/FlinkCDC-silent.mp4` |
+| ویدیو نهایی | `out/FlinkCDC-final.mp4` |
 
-```console
-npx remotion render
+## ساختار
+
+```
+src/                    # کد Remotion
+voiceover/flink-cdc/    # متن روایت (برای TTS)
+public/voiceover/       # فایل‌های صوتی تولیدشده
+docs/PRODUCTION.md      # راهنمای تولید
+archive/iran-travel-map/ # بکاپ موشن قبلی (نقشه ایران)
+out/                    # خروجی رندر (gitignored)
 ```
 
-**Upgrade Remotion**
+## اسکریپت‌ها
 
-```console
-npx remotion upgrade
-```
+| دستور | کار |
+| --- | --- |
+| `npm run studio` | پیش‌نمایش |
+| `npm run voiceover:generate` | TTS با ElevenLabs |
+| `npm run voiceover:track` | میکس narration زمان‌بندی‌شده |
+| `npm run render:silent` | رندر بدون صدا |
+| `npm run render:final` | میکس نهایی |
+| `npm run lint` | eslint + tsc |
 
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+جزئیات رندر ProRes/PNG، تنظیم canvas، افزودن گرافیک جدید و عیب‌یابی → [`docs/PRODUCTION.md`](docs/PRODUCTION.md)

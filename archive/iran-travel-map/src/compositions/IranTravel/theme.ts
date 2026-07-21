@@ -1,0 +1,20 @@
+/** Midnight cartography — deep slate land, steel borders, amber route. */
+export const theme = {
+  bg0: '#070B14',
+  bg1: '#101828',
+  land: '#1C3348',
+  landAlt: '#254056',
+  landHighlight: '#2E4A5C',
+  landTehran: '#3D6F88',
+  landEsfahan: '#3F7A64',
+  border: 'rgba(170, 210, 224, 0.62)',
+  borderStrong: 'rgba(220, 240, 248, 0.95)',
+  glow: 'rgba(90, 170, 190, 0.4)',
+  route: '#E8A54B',
+  routeSoft: 'rgba(232, 165, 75, 0.35)',
+  routeGlow: 'rgba(255, 196, 110, 0.55)',
+  ink: '#F4F1EA',
+  muted: 'rgba(244, 241, 234, 0.62)',
+  pin: '#F2D39A',
+  bike: '#F7F3EA',
+} as const;

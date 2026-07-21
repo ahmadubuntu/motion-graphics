@@ -1,0 +1,21 @@
+/** Apache Flink–inspired: deep graphite, coral brand, cyan changelog stream. */
+export const theme = {
+  bg0: '#0A0C10',
+  bg1: '#12161F',
+  panel: 'rgba(22, 28, 40, 0.92)',
+  panelBorder: 'rgba(255, 255, 255, 0.08)',
+  flink: '#E6526F',
+  flinkSoft: 'rgba(230, 82, 111, 0.35)',
+  flinkGlow: 'rgba(230, 82, 111, 0.55)',
+  stream: '#3ECFCF',
+  streamSoft: 'rgba(62, 207, 207, 0.35)',
+  streamGlow: 'rgba(62, 207, 207, 0.5)',
+  insert: '#3DDC97',
+  update: '#F0B429',
+  delete: '#FF6B6B',
+  ink: '#F2F4F8',
+  muted: 'rgba(242, 244, 248, 0.58)',
+  dim: 'rgba(242, 244, 248, 0.28)',
+  node: '#1A2230',
+  nodeActive: '#243044',
+} as const;
